@@ -4,19 +4,19 @@
       "commit": "31ba7ee8271998ad7aa8963111764cbacf37b157",
       "files": 49,
       "chunks": 62,
-      "seconds": 201.0
+      "seconds": 210.8
     },
     "siteatlas-component-library-01": {
       "commit": "6dad65ba09449e5d2bf69ab340289de95235190e",
       "files": 32,
       "chunks": 69,
-      "seconds": 215.5
+      "seconds": 226.9
     },
     "lanfeng-material-01": {
       "commit": "addeb3b06c8cf0f3be0ef425f54500e1d3ce8de0",
       "files": 14,
       "chunks": 14,
-      "seconds": 12.8
+      "seconds": 14.2
     }
   },
   "embedding": "BAAI/bge-m3 @ local openai-compatible"

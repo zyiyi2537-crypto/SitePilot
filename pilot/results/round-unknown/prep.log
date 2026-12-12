@@ -1,24 +1,15 @@
-node:internal/errors:985
-  const err = new Error(message);
-              ^
+node:internal/fs/promises:1181
+  return await PromisePrototypeThen(
+         ^
 
-Error: Command failed: git -C /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e read-tree --reset -u HEAD
-fatal: gitfile does not point to a valid repository: /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e/.git
-
-    at genericNodeError (node:internal/errors:985:15)
-    at wrappedFn (node:internal/errors:539:14)
-    at ChildProcess.exithandler (node:child_process:417:12)
-    at ChildProcess.emit (node:events:509:28)
-    at maybeClose (node:internal/child_process:1124:16)
-    at Socket.<anonymous> (node:internal/child_process:481:11)
-    at Socket.emit (node:events:509:28)
-    at Pipe.<anonymous> (node:net:350:12) {
-  code: 128,
-  killed: false,
-  signal: null,
-  cmd: 'git -C /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e read-tree --reset -u HEAD',
-  stdout: '',
-  stderr: 'fatal: gitfile does not point to a valid repository: /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e/.git\n'
+Error: ENOENT: no such file or directory, realpath '/pilot-worktrees/run_1da27964d25a4c7d88a32e375e45c731/patch-candidate_c39d8da8b0b54fe6b5ac6c1458ff66f2-6f69fc2422e713ce'
+    at async Object.realpath (node:internal/fs/promises:1181:10)
+    at async bindGeneratedCandidateToPayloadWorktree (file:///home/runner/work/SiteAtlas/SiteAtlas/src/payload-binding.js:57:18)
+    at async file:///home/runner/work/SiteAtlas/SiteAtlas/pilot/drive-ci-prep.mjs:78:17 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'realpath',
+  path: '/pilot-worktrees/run_1da27964d25a4c7d88a32e375e45c731/patch-candidate_c39d8da8b0b54fe6b5ac6c1458ff66f2-6f69fc2422e713ce'
 }
 
 Node.js v24.15.0
