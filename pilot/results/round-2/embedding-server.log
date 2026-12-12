@@ -1,5 +1,5 @@
 [embedding-server] loading /home/runner/work/_temp/bge-m3 ...
-Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 34805.66it/s]
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 20080.73it/s]
 /home/runner/work/SiteAtlas/SiteAtlas/pilot/embedding_server.py:33: FutureWarning: The `get_sentence_embedding_dimension` method has been renamed to `get_embedding_dimension`.
   DIMENSION = model.get_sentence_embedding_dimension()
 [embedding-server] ready: dim=1024 max_seq_length=768

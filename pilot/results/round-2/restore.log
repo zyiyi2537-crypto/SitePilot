@@ -1,0 +1,36 @@
++ mkdir -p /home/runner/work/_temp/pilot-run /home/runner/work/_temp/pilot-out /home/runner/work/_temp/pilot-home /home/runner/work/_temp/qa-artifacts
++ cp pilot/state/driver-env.json /home/runner/work/_temp/pilot-run/driver-env.json
++ cp pilot/state/sitepilot.db /home/runner/work/_temp/pilot-run/sitepilot.db
++ '[' -f pilot/state/tool-journal.json ']'
++ cp pilot/state/tool-journal.json /home/runner/work/_temp/pilot-run/tool-journal.json
++ '[' -f pilot/state/worktrees.tar.gz ']'
++ sudo tar -xzf pilot/state/worktrees.tar.gz -C /pilot-worktrees
+++ id -u
+++ id -g
++ sudo chown -R 1001:1001 /pilot-worktrees
++ '[' -f pilot/state/worktree-gitdirs.tar.gz ']'
++ tar -xzf pilot/state/worktree-gitdirs.tar.gz -C payload-source/.git
++ find /pilot-worktrees -maxdepth 5 -name .git -type f
++ read -r gitfile
+++ dirname /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e/.git
++ wt=/pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e
+++ sed -n 's/^gitdir: //p' /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e/.git
+++ tr -d '\r'
++ recorded=/home/hatch/workspace/pilot-lanfeng/payload-source/.git/worktrees/worktree_9500981ac6c74623b353838d8a8fb24e
+++ basename /home/hatch/workspace/pilot-lanfeng/payload-source/.git/worktrees/worktree_9500981ac6c74623b353838d8a8fb24e
++ admin_id=worktree_9500981ac6c74623b353838d8a8fb24e
++ admin_dir=/home/runner/work/SiteAtlas/SiteAtlas/payload-source/.git/worktrees/worktree_9500981ac6c74623b353838d8a8fb24e
++ echo 'gitdir: /home/runner/work/SiteAtlas/SiteAtlas/payload-source/.git/worktrees/worktree_9500981ac6c74623b353838d8a8fb24e'
++ '[' -d /home/runner/work/SiteAtlas/SiteAtlas/payload-source/.git/worktrees/worktree_9500981ac6c74623b353838d8a8fb24e ']'
++ echo /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e/.git
++ git -C payload-source worktree repair /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e
++ git -C /pilot-worktrees/project_1bc481d1e62c4124a622de55f546d44c/run_1da27964d25a4c7d88a32e375e45c731/worktree_9500981ac6c74623b353838d8a8fb24e rev-parse HEAD
+31ba7ee8271998ad7aa8963111764cbacf37b157
++ read -r gitfile
++ ls -la /home/runner/work/_temp/pilot-run
+total 10852
+drwxr-xr-x  2 runner runner    4096 Dec 12 17:04 .
+drwxr-xr-x 14 runner runner    4096 Dec 12 17:04 ..
+-rw-r--r--  1 runner runner     331 Dec 12 17:04 driver-env.json
+-rw-r--r--  1 runner runner 6254592 Dec 12 17:04 sitepilot.db
+-rw-r--r--  1 runner runner 4843316 Dec 12 17:04 tool-journal.json
