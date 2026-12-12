@@ -145,12 +145,21 @@ jobs:
         run: uv sync --frozen --extra dev
       - name: Restore pilot state bundle
         run: |
+          exec > >(tee /tmp/restore.log) 2>&1
+          set -x
           mkdir -p "$RUNNER_TEMP/pilot-run" "$RUNNER_TEMP/pilot-out" "$RUNNER_TEMP/pilot-home" "$RUNNER_TEMP/qa-artifacts"
           cp pilot/state/driver-env.json "$RUNNER_TEMP/pilot-run/driver-env.json"
           cp pilot/state/sitepilot.db "$RUNNER_TEMP/pilot-run/sitepilot.db"
           if [ -f pilot/state/tool-journal.json ]; then cp pilot/state/tool-journal.json "$RUNNER_TEMP/pilot-run/tool-journal.json"; fi
           if [ -f pilot/state/worktrees.tar.gz ]; then
             sudo tar -xzf pilot/state/worktrees.tar.gz -C /pilot-worktrees
+            # A bundle packaged on the operator VM carries root-owned
+            # entries; sudo extraction preserves that ownership, and the
+            # gitfile rewrite below (and every later write into the
+            # worktree) then fails with permission denied, killing this
+            # step before seed/prep (correction-2/3 finding). Hand the
+            # restored tree to the runner user.
+            sudo chown -R "$(id -u):$(id -g)" /pilot-worktrees
             # The worktrees' .git files are gitfiles pointing into the
             # payload source repo's .git/worktrees/<id> admin dirs. Those
             # admin dirs are captured in worktree-gitdirs.tar.gz by the
@@ -306,6 +315,7 @@ jobs:
           cp /tmp/seed.log "pilot/results/round-$round/" 2>/dev/null || true
           cp /tmp/prep.log "pilot/results/round-$round/" 2>/dev/null || true
           cp /tmp/embedding-server.log "pilot/results/round-$round/" 2>/dev/null || true
+          cp /tmp/restore.log "pilot/results/round-$round/" 2>/dev/null || true
           git config user.name "Koda"
           git config user.email "koda@atcode.asia"
           git add pilot/state pilot/results
